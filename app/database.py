@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DATABASE_URL = "postgresql://postgres:aditya@1349@localhost:5432/url_shortener"
+DATABASE_URL = "postgresql://postgres:Aditya1349@localhost:5432/URL_Shortner"
 
 engine = create_engine(DATABASE_URL)
 
@@ -12,3 +12,11 @@ SessionLocal = sessionmaker(
 )
 
 Base = declarative_base()
+
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
